@@ -1,4 +1,5 @@
 import "dotenv/config";
+import http from "node:http";
 import { createRequire } from "node:module";
 
 const require = createRequire(import.meta.url);
@@ -130,3 +131,11 @@ bot.on("message", async (msg) => {
 });
 
 console.log("🤖 Ilhom Akademik Studiya boti ishga tushdi (/start & /about)...");
+
+const PORT = Number(process.env.PORT) || 3000;
+http.createServer((req, res) => {
+  res.writeHead(200, { "Content-Type": "text/plain" });
+  res.end("Bot is running!");
+}).listen(PORT, () => {
+  console.log(`Server ${PORT}-portda ishga tushdi`);
+});
